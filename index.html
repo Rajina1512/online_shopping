@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopHub — Online Store</title>
+  
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="#"><span>Shop</span>Hub</a>
+    <div class="search"><input id="searchInput" placeholder="Search products..."><button onclick="renderProducts()">⌕</button></div>
+    <div class="nav-actions">
+      <button onclick="openPanel('adminPanel')"><span class="admin-label">⚙ Admin</span></button>
+      <button class="cart-btn" onclick="openPanel('cartPanel')">🛒 Cart <span class="count" id="cartCount">0</span></button>
+    </div>
+  </header>
+
+  <section class="hero"><div class="hero-content"><small>NEW COLLECTION 2026</small><h1>Discover Your Style</h1><p>Shop the latest trends with amazing deals.</p><button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Shop Now</button></div><div class="hero-shape"></div></section>
+
+  <main>
+    <div class="section-title"><h2>Shop by Category</h2></div>
+    <div class="categories" id="categories"></div>
+    <div class="section-title"><h2 id="productsTitle">Featured Products</h2><button onclick="setCategory('All')">View all</button></div>
+    <div class="products" id="products"></div>
+  </main>
+
+  <div class="overlay" id="overlay" onclick="closePanels()"></div>
+  <aside class="panel" id="cartPanel">
+    <div class="panel-head"><h2>Shopping Cart</h2><button class="close" onclick="closePanels()">×</button></div>
+    <div id="cartItems"></div><div class="cart-total"><span>Total</span><span id="cartTotal">$0.00</span></div><button class="checkout" onclick="checkout()">Proceed to Checkout</button>
+  </aside>
+  <aside class="panel" id="adminPanel">
+    <div class="panel-head"><h2>Product Management</h2><button class="close" onclick="closePanels()">×</button></div>
+    <h3>Add a new product</h3>
+    <form class="admin-form" id="productForm">
+      <input id="name" placeholder="Product name" required><input id="price" type="number" step="0.01" placeholder="Price" required>
+      <select id="category"><option>Electronics</option><option>Fashion</option><option>Home</option><option>Sports</option><option>Beauty</option><option>Books</option></select><input id="emoji" placeholder="Emoji (e.g. 🎧)" required>
+      <button type="submit">Add Product</button>
+    </form>
+    <h3>Inventory</h3><table class="admin-table"><thead><tr><th>Product</th><th>Price</th><th></th></tr></thead><tbody id="adminTable"></tbody></table>
+  </aside>
+  <div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
